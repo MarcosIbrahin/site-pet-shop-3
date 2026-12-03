@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PETLIFE | Pet Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  🐾 Cuidado e carinho em cada detalhe — bem-vindo à PETLIFE!
+</div>
+
+<header>
+  <div class="container">
+    <div class="header-main">
+      <a class="logo" href="#inicio">PET<span>LIFE</span> 🐾</a>
+
+      <form class="search" id="searchForm">
+        <input id="searchInput" placeholder="O que seu pet precisa?">
+        <button type="submit">Buscar</button>
+      </form>
+
+      <a class="cart-link" href="#carrinho">
+        🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#cachorros">Cachorros</a>
+      <a href="#gatos">Gatos</a>
+      <a href="#outros">Outros pets</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- INÍCIO -->
+  <section id="inicio">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Tudo para seu melhor amigo</span>
+        <h1>Mais carinho em cada cuidado. 🐾</h1>
+        <p>Encontre rações, brinquedos, acessórios e muito mais para deixar a vida do seu pet ainda melhor.</p>
+        <a class="btn" href="#produtos">Comprar agora</a>
+        <a class="btn btn-light" href="#servicos">Nossos serviços</a>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1551717743-49959800b1f6?w=1000" alt="Cachorro feliz">
+    </div>
+
+    <h2>Compre por categoria</h2>
+    <p class="section-description">Encontre tudo o que seu companheiro precisa.</p>
+
+    <div class="categories">
+      <div class="category" onclick="showCategory('Cachorros')"><span>🐶</span>Cachorros</div>
+      <div class="category" onclick="showCategory('Gatos')"><span>🐱</span>Gatos</div>
+      <div class="category" onclick="showCategory('Outros pets')"><span>🐠</span>Outros pets</div>
+      <div class="category" onclick="location.hash='servicos'"><span>✂️</span>Serviços</div>
+    </div>
+
+    <div class="banner">
+      <h2>Seu pet merece esse carinho!</h2>
+      <p>Qualidade, cuidado e amor em um só lugar.</p>
+      <a class="btn btn-light" href="#produtos">Explorar loja</a>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="produtos">
+    <h2>Nossos produtos 🛍️</h2>
+    <p class="section-description">Escolha os melhores produtos para seu pet.</p>
+
+    <div class="filter-buttons">
+      <button class="active" onclick="showCategory('Todos',this)">Todos</button>
+      <button onclick="showCategory('Cachorros',this)">Cachorros</button>
+      <button onclick="showCategory('Gatos',this)">Gatos</button>
+      <button onclick="showCategory('Outros pets',this)">Outros pets</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+  </section>
+
+  <!-- CACHORROS -->
+  <section id="cachorros">
+    <h2>Produtos para cachorros 🐶</h2>
+    <p class="section-description">Tudo para seu melhor amigo.</p>
+    <div class="products" id="dogList"></div>
+  </section>
+
+  <!-- GATOS -->
+  <section id="gatos">
+    <h2>Produtos para gatos 🐱</h2>
+    <p class="section-description">Conforto e diversão para os felinos.</p>
+    <div class="products" id="catList"></div>
+  </section>
+
+  <!-- OUTROS PETS -->
+  <section id="outros">
+    <h2>Outros pets 🐠</h2>
+    <p class="section-description">Carinho para todos os companheiros.</p>
+    <div class="products" id="otherList"></div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2>Nossos serviços ✂️</h2>
+    <p class="section-description">Cuidamos do seu pet com muito carinho.</p>
+
+    <div class="benefits">
+      <div class="benefit">
+        <span>🛁</span>
+        <h3>Banho</h3>
+        <p>Higiene e bem-estar para seu animal.</p>
+      </div>
+
+      <div class="benefit">
+        <span>✂️</span>
+        <h3>Tosa</h3>
+        <p>Cuidado e beleza para seu companheiro.</p>
+      </div>
+
+      <div class="benefit">
+        <span>🐾</span>
+        <h3>Cuidados gerais</h3>
+        <p>Atendimento especial para seu pet.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2>Agende um serviço</h2>
+      <form id="serviceForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>Seu nome</label>
+            <input name="name" required>
+          </div>
+
+          <div class="field">
+            <label>Nome do pet</label>
+            <input name="pet" required>
+          </div>
+
+          <div class="field">
+            <label>Serviço</label>
+            <select name="choice" required>
+              <option value="">Selecione</option>
+              <option>Banho</option>
+              <option>Tosa</option>
+              <option>Banho e tosa</option>
+              <option>Outro atendimento</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Data desejada</label>
+            <input type="date" name="date" required>
+          </div>
+        </div>
+
+        <button class="btn">Solicitar agendamento</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CARRINHO -->
+  <section id="carrinho">
+    <h2>Meu carrinho 🛒</h2>
+    <p class="section-description">Confira seus produtos antes de finalizar.</p>
+
+    <div class="cart-card">
+      <div id="cartItems">
+        <p class="empty">Seu carrinho está vazio.</p>
+      </div>
+
+      <h3>Total: <span id="cartTotal">R$ 0,00</span></h3>
+      <a class="btn btn-light" href="#produtos">Continuar comprando</a>
+    </div>
+
+    <div class="form-card" style="margin-top:20px">
+      <h2>Finalizar pedido</h2>
+
+      <form id="checkoutForm">
+        <div class="field">
+          <label>Nome completo</label>
+          <input id="customerName" required>
+        </div>
+
+        <div class="field">
+          <label>Telefone</label>
+          <input id="customerPhone" required>
+        </div>
+
+        <div class="field">
+          <label>Endereço</label>
+          <input id="customerAddress" required>
+        </div>
+
+        <button class="btn">Enviar pedido pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2>Fale com a PETLIFE 💬</h2>
+    <p class="section-description">Estamos prontos para atender você!</p>
+
+    <div class="form-card">
+      <form id="contactForm">
+        <div class="field">
+          <label>Seu nome</label>
+          <input name="name" required>
+        </div>
+
+        <div class="field">
+          <label>Sua mensagem</label>
+          <textarea name="message" required></textarea>
+        </div>
+
+        <button class="btn">Enviar mensagem</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h2 style="color:white">PETLIFE 🐾</h2>
+    <p>Uma loja feita para quem considera seu pet parte da família.</p>
+    <p>Produtos, acessórios e serviços para seu melhor amigo.</p>
+    <p>© 2026 PETLIFE — Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
